@@ -1,0 +1,93 @@
+// Задание 6
+import java.util.Scanner;
+
+public class Task6 {
+    public static boolean isPrime(int n, int d) {
+        if (d * d > n) {          // базовый случай 1: делителей до корня нет
+            return true;
+        }
+        if (n % d == 0) {         // базовый случай 2: нашли делитель
+            return false;
+        }
+        return isPrime(n, d + 1); // шаг рекурсии
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Введите натуральное число n > 1: ");
+        int n = sc.nextInt();
+
+        // Проверка корректности ввода (по условию n > 1)
+        if (n <= 1) {
+            System.out.println("Ошибка: n должно быть больше 1");
+        } else {
+            System.out.println(isPrime(n, 2) ? "YES" : "NO");
+        }
+
+        sc.close();
+    }
+}
+
+// Задание 7
+import java.util.Scanner;
+
+public class Task7 {
+    // n — раскладываемое число, d — текущий делитель-кандидат
+    public static void factorize(int n, int d) {
+        if (n == 1) {                 // базовый случай: разложение завершено
+            return;
+        }
+        if (n % d == 0) {             // d — делитель
+            System.out.print(d + " ");
+            factorize(n / d, d);      // шаг рекурсии: тот же d (учёт кратности)
+        } else {
+            factorize(n, d + 1);      // шаг рекурсии: следующий делитель
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Введите натуральное число n > 1: ");
+        int n = sc.nextInt();
+
+        if (n <= 1) {
+            System.out.println("Ошибка: n должно быть больше 1");
+        } else {
+            System.out.print("Простые множители числа " + n + ": ");
+            factorize(n, 2);
+            System.out.println();
+        }
+
+        sc.close();
+    }
+}
+
+//Задание 8
+import java.util.Scanner;
+
+public class Task8 {
+    public static boolean isPalindrome(String s, int left, int right) {
+        if (left >= right) {                              // базовый случай
+            return true;
+        }
+        if (s.charAt(left) != s.charAt(right)) {          // символы не совпали
+            return false;
+        }
+        return isPalindrome(s, left + 1, right - 1);      // шаг рекурсии
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Введите слово из строчных латинских букв: ");
+        String word = sc.nextLine();
+
+        // Проверка корректности ввода (по условию — только строчные латинские буквы)
+        if (!word.matches("[a-z]+")) {
+            System.out.println("Ошибка: слово должно состоять только из строчных латинских букв");
+        } else {
+            System.out.println(isPalindrome(word, 0, word.length() - 1) ? "YES" : "NO");
+        }
+
+        sc.close();
+    }
+}
