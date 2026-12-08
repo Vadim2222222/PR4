@@ -1,0 +1,206 @@
+// Задание 1
+public class Exception1 {
+    public void exceptionDemo() {
+        try {
+            System.out.println( 2 / 0 );
+        } catch (ArithmeticException e) {
+            System.out.println("Attempted division by zero");
+        }
+    }
+
+    public static void main(String[] args) {
+        new Exception1().exceptionDemo();
+    }
+}
+
+// Задание 2
+import java.util.Scanner;
+
+public class Exception2 {
+    public void exceptionDemo() {
+        Scanner myScanner = new Scanner( System.in );
+        System.out.print( "Enter an integer " );
+        String intString = myScanner.next();
+
+        try {
+            int i = Integer.parseInt(intString);
+            System.out.println( 2 / i );
+        } catch (NumberFormatException e) {
+            System.out.println("Введено не целое число: " + intString);
+        } catch (ArithmeticException e) {
+            System.out.println("Попытка деления на ноль");
+        }
+    }
+
+    public static void main(String[] args) {
+        new Exception2().exceptionDemo();
+    }
+}
+
+// Задание 3
+import java.util.Scanner;
+
+public class Exception3 {
+    public void exceptionDemo() {
+        Scanner myScanner = new Scanner( System.in );
+        System.out.print( "Enter an integer " );
+        String intString = myScanner.next();
+
+        try {
+            int i = Integer.parseInt(intString);
+            System.out.println( 2 / i );
+        } catch (Exception e) {                         // ОБЩИЙ перехват — первым!
+            System.out.println("Поймано общее исключение: " + e);
+        } catch (NumberFormatException e) {             // НЕ ДОСТИЖИМО
+            System.out.println("Введено не целое число: " + intString);
+        } catch (ArithmeticException e) {               // НЕ ДОСТИЖИМО
+            System.out.println("Попытка деления на ноль");
+        }
+    }
+
+    public static void main(String[] args) {
+        new Exception3().exceptionDemo();
+    }
+}
+
+// Задание 4
+import java.util.Scanner;
+
+public class Exception4 {
+    public void exceptionDemo() {
+        Scanner myScanner = new Scanner( System.in );
+        System.out.print( "Enter an integer " );
+        String intString = myScanner.next();
+
+        try {
+            int i = Integer.parseInt(intString);
+            System.out.println( 2 / i );
+        } catch (NumberFormatException e) {
+            System.out.println("Введено не целое число: " + intString);
+        } catch (ArithmeticException e) {
+            System.out.println("Попытка деления на ноль");
+        } finally {
+            System.out.println("Блок finally выполнен");
+            myScanner.close();
+        }
+    }
+
+    public static void main(String[] args) {
+        new Exception4().exceptionDemo();
+    }
+}
+
+// Задание 5
+public class ThrowsDemo {
+    public void getDetails(String key) {
+        try {
+            if (key == null) {
+                throw new NullPointerException("null key in getDetails");
+            }
+            System.out.println("data for " + key);
+        } catch (NullPointerException e) {
+            System.out.println("Перехвачено: " + e.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        ThrowsDemo demo = new ThrowsDemo();
+        demo.getDetails(null);      // Перехвачено
+        demo.getDetails("abc");     // data for abc
+    }
+}
+
+// Задание 6
+public class ThrowsDemo {
+    public void printMessage(String key) {
+        try {
+            String message = getDetails(key);
+            System.out.println(message);
+        } catch (NullPointerException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
+    }
+
+    public String getDetails(String key) {
+        if (key == null) {
+            throw new NullPointerException("null key in getDetails");
+        }
+        return "data for " + key;
+    }
+
+    public static void main(String[] args) {
+        ThrowsDemo demo = new ThrowsDemo();
+        demo.printMessage("abc");   // data for abc
+        demo.printMessage(null);    // Ошибка: null key in getDetails
+    }
+}
+
+// Задание 7.1
+public void getKey() {
+    Scanner myScanner = new Scanner(System.in);
+    String key = myScanner.next();
+    try {
+        printDetails(key);
+    } catch (Exception e) {
+        System.out.println("Обработано в getKey: " + e.getMessage());
+    }
+}
+// printDetails и getDetails — без изменений
+
+// Задание 7.2
+public void printDetails(String key) throws Exception {   // объявили
+    try {
+        String message = getDetails(key);
+        System.out.println(message);
+    } catch (Exception e) {
+        throw e;
+    }
+}
+
+public void getKey() throws Exception {                   // объявили
+    Scanner myScanner = new Scanner(System.in);
+    String key = myScanner.next();
+    printDetails(key);
+}
+
+public static void main(String[] args) throws Exception { // объявили
+    new ThrowsDemo().getKey();
+}
+
+// Задание 8
+import java.util.Scanner;
+
+public class ThrowsDemo {
+    public void getKey() {
+        Scanner myScanner = new Scanner(System.in);
+        boolean success = false;
+
+        while (!success) {
+            try {
+                System.out.print("Введите ключ: ");
+                String key = myScanner.next();
+                printDetails(key);
+                success = true;               // дошли сюда — ошибки не было
+            } catch (Exception e) {
+                System.out.println("Ошибка: " + e.getMessage() + ". Попробуйте снова.");
+            }
+        }
+        myScanner.close();
+    }
+
+    public void printDetails(String key) throws Exception {
+        String message = getDetails(key);
+        System.out.println(message);
+    }
+
+    private String getDetails(String key) throws Exception {
+        if (key.equals("")) {
+            throw new Exception("Key set to empty string");
+        }
+        return "data for " + key;
+    }
+
+    public static void main(String[] args) {
+        new ThrowsDemo().getKey();
+    }
+}
